@@ -86,7 +86,7 @@
       });
       if (bad) { msg.className = 'formmsg err'; msg.textContent = 'Please check the highlighted field.'; bad.focus(); return; }
 
-      var data = {kind: f.getAttribute('data-kind'), page: location.href.split('#')[0], sent: new Date().toISOString()};
+      var data = {site: 'learninggate.app', kind: f.getAttribute('data-kind'), page: location.href.split('#')[0], sent: new Date().toISOString()};
       $$('input,select,textarea', f).forEach(function (el) { if (el.name && el.name !== 'website') data[el.name] = String(el.value).trim().slice(0, 2000); });
 
       if (C.formEndpoint) {

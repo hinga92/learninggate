@@ -11,7 +11,8 @@
  */
 // Leave empty when the script is opened from the Sheet (Extensions → Apps Script). For a standalone script, paste the Sheet's id.
 var SHEET_ID = '';   // the deployed copy has the Sheet's id here
-var FIELDS = ['sent', 'kind', 'name', 'email', 'organization', 'orgsite', 'type', 'country', 'children', 'devices', 'grades', 'message', 'page'];
+// Shared by learninggate.app and mobilizedecampus.org; 'site' says which website a row came from. New fields go at the end.
+var FIELDS = ['sent', 'kind', 'name', 'email', 'organization', 'orgsite', 'type', 'country', 'children', 'devices', 'grades', 'message', 'page', 'site', 'phone', 'based', 'roles'];
 var MAX_PER_HOUR = 30;   // simple flood guard
 
 function doPost(e) {
@@ -26,10 +27,12 @@ function doPost(e) {
 
     var sheet = (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(FIELDS);
+    else if (sheet.getLastColumn() < FIELDS.length) sheet.getRange(1, 1, 1, FIELDS.length).setValues([FIELDS]);
     sheet.appendRow(FIELDS.map(function (k) { return clean_(data[k]); }));
 
     var lines = FIELDS.filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + clean_(data[k]); });
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Learning Gate website: ' + clean_(data.kind || 'message'),
+    var siteName = /mobilizedecampus/.test(String(data.site)) ? 'Mobilized e-Campus' : 'Learning Gate website';
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), siteName + ': ' + clean_(data.kind || 'message'),
       lines.join('\n') + '\n\nReply to: ' + clean_(data.email));
     return out_('ok');
   } catch (err) {
