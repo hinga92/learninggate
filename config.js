@@ -4,7 +4,7 @@ window.LG_SITE = {
   // Best: the /exec link of your own Google Apps Script (see forms/RequestsInbox.gs). Requests land in your Google Sheet.
   formEndpoint: 'https://script.google.com/macros/s/AKfycbyWu27lNkfL9XjgvDwXUuGoAzD1kez1_bK7FFDAALVSQ6jHp1uP6yr0pBKqoIWOzqAD/exec',
   // Used only if formEndpoint is empty: the forms open the visitor's email app, addressed to this inbox.
-  contactEmail: '',
+  contactEmail: 'hello@learninggate.app',
   // Your donation page (for example GitHub Sponsors, Ko-fi, Buy Me a Coffee, PayPal or Givebutter). Empty = "coming soon".
   donateUrl: '',
   // Extra ways to give, shown under the Donate button only when filled in. Anything here is public.
