@@ -9,6 +9,8 @@
  *  4. Copy the Web app URL (ends in /exec) into website/config.js as formEndpoint, then publish the website.
  * After changing this script: Deploy → Manage deployments → Edit → Version: New version → Deploy (the URL stays the same).
  */
+// Leave empty when the script is opened from the Sheet (Extensions → Apps Script). For a standalone script, paste the Sheet's id.
+var SHEET_ID = '';   // the deployed copy has the Sheet's id here
 var FIELDS = ['sent', 'kind', 'name', 'email', 'organization', 'orgsite', 'type', 'country', 'children', 'devices', 'grades', 'message', 'page'];
 var MAX_PER_HOUR = 30;   // simple flood guard
 
@@ -22,7 +24,7 @@ function doPost(e) {
     if (n >= MAX_PER_HOUR) return out_('busy');
     cache.put('n', String(n + 1), 3600);
 
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(FIELDS);
     sheet.appendRow(FIELDS.map(function (k) { return clean_(data[k]); }));
 

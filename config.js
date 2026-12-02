@@ -2,11 +2,14 @@
 window.LG_SITE = {
   // Where the "Request free access" and "Partner with us" forms go.
   // Best: the /exec link of your own Google Apps Script (see forms/RequestsInbox.gs). Requests land in your Google Sheet.
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbyWu27lNkfL9XjgvDwXUuGoAzD1kez1_bK7FFDAALVSQ6jHp1uP6yr0pBKqoIWOzqAD/exec',
   // Used only if formEndpoint is empty: the forms open the visitor's email app, addressed to this inbox.
   contactEmail: '',
   // Your donation page (for example GitHub Sponsors, Ko-fi, Buy Me a Coffee, PayPal or Givebutter). Empty = "coming soon".
   donateUrl: '',
+  // Extra ways to give, shown under the Donate button only when filled in. Anything here is public.
+  // Example: [{label: 'Venmo', value: '@your-handle', url: 'https://venmo.com/u/your-handle'}, {label: 'Zelle', value: 'name@example.com'}]
+  otherWays: [],
   donateNote: 'Learning Gate is a personal project, not a registered charity, so gifts are not tax-deductible.',
 
   testflightUrl: 'https://testflight.apple.com/join/ef1TUVPk',

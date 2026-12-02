@@ -158,6 +158,7 @@ h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.5px;margin-bottom:18px}
 .donate{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#fff;border-radius:28px;padding:34px 40px;box-shadow:var(--shadow)}
 .donate h3{font-size:26px}
 .donatebox{text-align:center}
+.otherways{margin-top:16px}.otherways ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.otherways li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
 .donatebox .fine{margin:14px auto 0;max-width:26em}
 
 /* story */

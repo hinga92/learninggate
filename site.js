@@ -18,6 +18,18 @@
     else { db.textContent = 'Donations open soon'; db.setAttribute('aria-disabled', 'true'); db.removeAttribute('href'); }
   }
   if (dn) dn.textContent = C.donateNote || '';
+  var ow = $('#otherWays');
+  if (ow && C.otherWays && C.otherWays.length) {
+    var ul = $('ul', ow);
+    C.otherWays.forEach(function (w) {
+      var li = document.createElement('li'), b = document.createElement('b'); b.textContent = w.label + ': ';
+      li.appendChild(b);
+      var v = document.createElement(w.url ? 'a' : 'span'); v.textContent = w.value;
+      if (w.url) { v.href = w.url; v.target = '_blank'; v.rel = 'noopener'; v.className = 'textlink'; }
+      li.appendChild(v); ul.appendChild(li);
+    });
+    ow.hidden = false;
+  }
 
   // Mobile menu
   var mb = $('#menuBtn'), nl = $('#navLinks');
