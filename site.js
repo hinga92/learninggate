@@ -9,6 +9,8 @@
     var u = C[a.getAttribute('data-href')];
     if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
   });
+  var ecb = $('#ecBtn'), ecs = $('#ecSoon');
+  if (ecb && !C.ecampusUrl) { ecb.style.display = 'none'; } else if (ecs) { ecs.hidden = true; }
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
   // Donate button

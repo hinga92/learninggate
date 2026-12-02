@@ -12,6 +12,9 @@ window.LG_SITE = {
   otherWays: [],
   donateNote: 'Learning Gate is a personal project, not a registered charity, so gifts are not tax-deductible.',
 
+  // Mobilized e-Campus website (the van program). Empty = the section says "opens soon".
+  ecampusUrl: '',
+
   testflightUrl: 'https://testflight.apple.com/join/ef1TUVPk',
   webAppUrl: 'https://hinga92.github.io/learninggate-beta/',
   privacyUrl: 'https://hinga92.github.io/learninggate-beta/privacy.html',

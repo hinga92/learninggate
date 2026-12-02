@@ -161,6 +161,15 @@ h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.5px;margin-bottom:18px}
 .otherways{margin-top:16px}.otherways ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.otherways li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
 .donatebox .fine{margin:14px auto 0;max-width:26em}
 
+/* e-campus */
+.ecampus{background:linear-gradient(180deg,#eef7ee,#fdf7ea)}
+.ecgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.ecart{margin:0;position:relative}
+.ecart img{border-radius:24px;box-shadow:var(--shadow)}
+.ecart figcaption{position:absolute;right:12px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px}
+.ecampus p{font-size:18px;color:var(--muted)}
+.ecampus .eyebrow{color:var(--green-d);border-color:#cfe9d6}
+
 /* story */
 .story{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;max-width:900px}
 .owlbig{font-size:120px;line-height:1;filter:drop-shadow(0 10px 14px rgba(80,50,20,.2))}
@@ -187,7 +196,7 @@ h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.5px;margin-bottom:18px}
 
 /* responsive */
 @media (max-width:980px){
-  .herogrid,.privgrid,.formgrid,.formgrid.rev{grid-template-columns:1fr;gap:36px}
+  .herogrid,.privgrid,.formgrid,.formgrid.rev,.ecgrid{grid-template-columns:1fr;gap:36px}
   .heroart{max-width:640px;margin:0 auto}
   .stripin{grid-template-columns:repeat(2,1fr)}
   .steps,.platforms{grid-template-columns:1fr}
