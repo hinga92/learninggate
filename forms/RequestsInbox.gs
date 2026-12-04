@@ -1,5 +1,6 @@
 /**
- * Learning Gate website inbox: saves "Request free access" and "Partner with us" messages to this Google Sheet
+ * Learning Gate website inbox: saves "Request free access", "Partner with us", e-Campus volunteer sign-ups and
+ * e-Campus "Request a visit" forms to this Google Sheet
  * and emails you a copy. It also sends the visitor a short thank-you email with "get the app" buttons.
  * Runs in YOUR Google account; nobody else sees the data.
  *
@@ -13,7 +14,8 @@
 // Leave empty when the script is opened from the Sheet (Extensions → Apps Script). For a standalone script, paste the Sheet's id.
 var SHEET_ID = '';   // the deployed copy has the Sheet's id here
 // Shared by learninggate.app and mobilizedecampus.org; 'site' says which website a row came from. New fields go at the end.
-var FIELDS = ['sent', 'kind', 'name', 'email', 'organization', 'orgsite', 'type', 'country', 'children', 'devices', 'grades', 'message', 'page', 'site', 'phone', 'based', 'roles'];
+var FIELDS = ['sent', 'kind', 'name', 'email', 'organization', 'orgsite', 'type', 'country', 'children', 'devices', 'grades', 'message', 'page', 'site', 'phone', 'based', 'roles',
+              'role', 'county', 'town', 'services', 'date', 'when', 'power', 'internet'];   // last 8: e-Campus visit requests
 var MAX_PER_HOUR = 30;   // simple flood guard
 
 // "Get the app" buttons in the emails. Paste the store links once the app is live in each store:
@@ -33,7 +35,11 @@ var SITES = {
 function doPost(e) {
   try {
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (!data.name || !data.email || String(data.email).indexOf('@') < 1) return out_('missing');
+    var hasEmail = EMAIL_RE.test(String(data.email || '').trim());
+    // Visit requests may come from a school with only a phone or WhatsApp number; everything else needs an email.
+    var isVisit = /visit/i.test(String(data.kind || ''));
+    var hasPhone = String(data.phone || '').replace(/\D/g, '').length >= 9;
+    if (!data.name || !(hasEmail || (isVisit && hasPhone))) return out_('missing');
     if (data.website) return out_('ok');   // bot trap
 
     var cache = CacheService.getScriptCache(), n = Number(cache.get('n') || 0);
@@ -48,16 +54,18 @@ function doPost(e) {
     var lines = FIELDS.filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + clean_(data[k]); });
     var isEc = /mobilizedecampus/.test(String(data.site)), site = isEc ? SITES.ec : SITES.lg;
     var siteName = isEc ? 'Mobilized e-Campus' : 'Learning Gate website';
-    var text = lines.join('\n') + '\n\nReply to: ' + clean_(data.email);
-    MailApp.sendEmail({
+    var text = lines.join('\n') + '\n\nReply to: ' + (hasEmail ? clean_(data.email) : 'phone/WhatsApp ' + clean_(data.phone));
+    var subject = siteName + ': ' + clean_(data.kind || 'message') + (isVisit && data.organization ? ' from ' + clean_(data.organization).slice(0, 80) : '');
+    var notice = {
       to: Session.getEffectiveUser().getEmail(),
-      subject: siteName + ': ' + clean_(data.kind || 'message'),
+      subject: subject,
       body: text,
-      htmlBody: '<pre style="font:14px/1.5 Arial,sans-serif;white-space:pre-wrap;margin:0 0 8px">' + esc_(text) + '</pre>' + appBlock_(),
-      replyTo: String(data.email).slice(0, 200)
-    });
+      htmlBody: '<pre style="font:14px/1.5 Arial,sans-serif;white-space:pre-wrap;margin:0 0 8px">' + esc_(text) + '</pre>' + appBlock_()
+    };
+    if (hasEmail) notice.replyTo = String(data.email).trim().slice(0, 200);
+    MailApp.sendEmail(notice);
 
-    if (SEND_THANK_YOU && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(data.email))) {
+    if (SEND_THANK_YOU && hasEmail) {
       try { sendThankYou_(data, site, isEc); } catch (mailErr) { /* the request is saved even if this email fails */ }
     }
     return out_('ok');
@@ -72,28 +80,57 @@ function doGet() { return out_('Learning Gate website inbox is running.'); }
 function sendThankYou_(data, site, isEc) {
   var first = String(data.name).trim().split(/\s+/)[0].slice(0, 40);
   var kind = String(data.kind || '');
-  var said = isEc
+  var isVisit = /visit/i.test(kind);
+  var said = isVisit
+    ? 'Thank you for inviting the Mobilized e-Campus van to ' + String(data.organization || 'your school').slice(0, 120) +
+      '. We have your request and will contact you within about a week to talk about your learners, dates and what is possible.'
+    : isEc
     ? 'Thank you for offering to help Mobilized e-Campus bring learning tablets to children in Nakuru County, Kenya. We have your details and will be in touch soon.'
     : /partner/i.test(kind)
       ? 'Thank you for your interest in partnering with Learning Gate. We have your message and will reply soon.'
       : 'Thank you for asking for Learning Gate. We have your request and will reply soon with everything you need to get started.';
-  var plain = 'Hi ' + first + ',\n\n' + said + '\n\nGet the Learning Gate app:\n' + appLinksText_() +
+  var rows = isVisit ? visitSummary_(data) : [];
+  var plain = 'Hi ' + first + ',\n\n' + said +
+    (rows.length ? '\n\nYour request:\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
+      '\n\nWe are getting the first van ready for our pilot in Nakuru County, so we cannot promise every date yet. Reply to this email if anything changes.' : '') +
+    '\n\nGet the Learning Gate app:\n' + appLinksText_() +
     '\n\nWith thanks,\n' + site.name + '\n' + site.url;
   var html =
     '<div style="background:#f4f6f8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1f2933">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px">' +
     '<tr><td style="padding:28px 28px 8px;font-size:16px;line-height:1.6">' +
     '<p style="margin:0 0 14px">Hi ' + esc_(first) + ',</p>' +
-    '<p style="margin:0 0 14px">' + esc_(said) + '</p></td></tr>' +
+    '<p style="margin:0 0 14px">' + esc_(said) + '</p>' + (rows.length ? summaryHtml_(rows) +
+      '<p style="margin:0 0 14px;font-size:14px;color:#52606d">We are getting the first van ready for our pilot in Nakuru County, so we cannot promise every date yet. Reply to this email if anything changes.</p>' : '') +
+    '</td></tr>' +
     '<tr><td style="padding:0 28px">' + appBlock_() + '</td></tr>' +
     '<tr><td style="padding:8px 28px 28px;font-size:14px;line-height:1.6;color:#52606d">' +
     'With thanks,<br>' + esc_(site.name) + '<br><a href="' + site.url + '" style="color:#2f855a">' + site.url.replace(/^https:\/\/|\/$/g, '') + '</a></td></tr>' +
     '</table></div>';
   MailApp.sendEmail({
     to: String(data.email).trim(),
-    subject: isEc ? 'Thank you for signing up to help Mobilized e-Campus' : 'Thank you for contacting Learning Gate',
+    subject: isVisit ? 'We have your visit request: Mobilized e-Campus' : isEc ? 'Thank you for signing up to help Mobilized e-Campus' : 'Thank you for contacting Learning Gate',
     body: plain, htmlBody: html, name: site.name, replyTo: site.replyTo
   });
+}
+
+// The visit request, read back to the school in the confirmation email.
+function visitSummary_(d) {
+  var place = [d.town, d.county].filter(function (x) { return x; }).join(', ');
+  var when = [d.date, d.when].filter(function (x) { return x; }).join('; ');
+  return [
+    ['Organisation', [d.organization, d.type ? '(' + d.type + ')' : ''].join(' ').trim()],
+    ['Where', place], ['Learners', d.children], ['Grades or ages', d.grades],
+    ['You asked for', d.services], ['Preferred dates', when],
+    ['Electricity', d.power], ['Internet', d.internet], ['Phone or WhatsApp', d.phone]
+  ].filter(function (r) { return r[1]; }).map(function (r) { return [r[0], String(r[1]).slice(0, 300)]; });
+}
+function summaryHtml_(rows) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;border-radius:8px;margin:0 0 14px;font-size:14px;line-height:1.5">' +
+    rows.map(function (r) {
+      return '<tr><td style="padding:6px 12px;color:#52606d;width:38%;vertical-align:top">' + esc_(r[0]) +
+        '</td><td style="padding:6px 12px;color:#1f2933;vertical-align:top">' + esc_(r[1]) + '</td></tr>';
+    }).join('') + '</table>';
 }
 
 // "Get the app" block: official store badges once store links are set, beta buttons until then.
@@ -122,6 +159,7 @@ function button_(href, label) {
 function appLinksText_() {
   return 'iPad and iPhone: ' + (APP_STORE_URL || IOS_BETA_URL) + '\nAndroid: ' + (PLAY_STORE_URL || ANDROID_BETA_URL);
 }
+var EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 function esc_(v) {
   return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
