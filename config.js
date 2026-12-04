@@ -17,6 +17,6 @@ window.LG_SITE = {
 
   testflightUrl: 'https://testflight.apple.com/join/ef1TUVPk',
   webAppUrl: 'https://hinga92.github.io/learninggate-beta/',
-  privacyUrl: 'https://hinga92.github.io/learninggate-beta/privacy.html',
+  privacyUrl: 'https://learninggate.app/privacy.html',
   feedbackUrl: 'https://forms.gle/FtekNAuj3vEQEro48'
 };
