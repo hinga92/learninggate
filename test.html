@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Learning Gate on Android</title>
+<meta name="description" content="Help test Learning Gate on Android: join the tester group with your Google account, become a tester, and install from Google Play. Free, no ads.">
+<meta property="og:title" content="Test Learning Gate on Android">
+<meta property="og:description" content="Join the tester group with your Google account, then install Learning Gate from Google Play. Takes 2 minutes.">
+<meta property="og:image" content="https://learninggate.app/img/home.webp">
+<meta property="og:url" content="https://learninggate.app/test.html">
+<link rel="canonical" href="https://learninggate.app/test.html">
+<meta name="theme-color" content="#9B51E0">
+<link rel="icon" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tmain{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+  .thead{display:flex;align-items:center;gap:12px;margin-bottom:14px;text-decoration:none;color:var(--ink);font:800 22px "Baloo 2",sans-serif}
+  .thead svg{width:44px;height:44px}
+  .tmain h1{font-size:clamp(32px,8vw,46px);margin-bottom:8px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  .tsteps{list-style:none;padding:0;margin:0;display:grid;gap:16px;counter-reset:s}
+  .tsteps li{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow);counter-increment:s;position:relative;padding-left:76px}
+  .tsteps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;font:800 22px/40px "Baloo 2",sans-serif;text-align:center}
+  .tsteps li:nth-child(2)::before{background:var(--orange)}
+  .tsteps li:nth-child(3)::before{background:var(--green)}
+  .tsteps li:nth-child(4)::before{background:var(--blue)}
+  .tsteps h2{font-size:23px;margin-bottom:4px}
+  .tsteps p{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .tsteps p:last-child{margin-bottom:0}
+  .tsteps .btn{width:100%}
+  .note{background:var(--purple-l);border-radius:16px;padding:16px 18px;margin-top:22px;font-size:15.5px}
+  .note p{margin:0 0 8px}.note p:last-child{margin:0}
+  .small{color:var(--muted);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<main class="tmain" id="main">
+  <a class="thead" href="./" aria-label="Learning Gate home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#9B51E0"/><path d="M18 47V29a14 14 0 0 1 28 0v18z" fill="#FFF8EC"/><path d="m32 17 2.6 6.4 6.9.4-5.3 4.4 1.7 6.7L32 31.2l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.4z" fill="#F2C94C"/><rect x="25" y="37" width="14" height="10" fill="#27AE60"/><rect x="30.5" y="39.5" width="3" height="5" fill="#FFF8EC"/></svg>
+    <span>Learning Gate</span>
+  </a>
+  <h1>Help test Learning Gate on Android</h1>
+  <p class="lead">Learning Gate is a free K–5 learning app: a few questions or a real book earn play time. Before it can go on Google Play for everyone, it needs testers. It takes about 2 minutes.</p>
+
+  <ol class="tsteps">
+    <li>
+      <h2>Join the tester group</h2>
+      <p>Sign in with the <b>Google account (Gmail) you use on your Android phone or tablet</b>, then tap <b>Join group</b>. This email is how Google Play knows you're a tester. Members can't see each other.</p>
+      <a class="btn" href="https://groups.google.com/g/learninggate-testers" target="_blank" rel="noopener">Join the group</a>
+    </li>
+    <li>
+      <h2>Become a tester</h2>
+      <p>With the same Google account, tap <b>Become a tester</b>.</p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.learninggate.family" target="_blank" rel="noopener">Become a tester</a>
+    </li>
+    <li>
+      <h2>Install from Google Play</h2>
+      <p>Open it on your Android phone or tablet and tap <b>Install</b>.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.learninggate.family" target="_blank" rel="noopener">Get it on Google Play</a>
+    </li>
+    <li>
+      <h2>Keep it for 14 days</h2>
+      <p>Google needs testers to stay in the test for at least 14 days. Open it now and then, and tell us what you think: <a href="mailto:hello@learninggate.app">hello@learninggate.app</a>. You can leave the test any time from the "Become a tester" page.</p>
+    </li>
+  </ol>
+
+  <div class="note">
+    <p><b>"Not found" or "app not available"?</b> Make sure the Play Store on your device uses the same Google account you joined the group with. After joining, it can take a few minutes before step 2 works.</p>
+    <p><b>iPhone or iPad?</b> Try the iOS beta on <a href="https://testflight.apple.com/join/ef1TUVPk" target="_blank" rel="noopener">TestFlight</a> instead.</p>
+  </div>
+
+  <p class="small">Joining shares only your Google account email with the Learning Gate team, so Google Play can give you the test. We never sell it or use it for ads. <a href="https://learninggate.app/privacy.html">Privacy</a> · <a href="./">learninggate.app</a></p>
+</main>
+</body>
+</html>
