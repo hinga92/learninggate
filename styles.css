@@ -117,6 +117,13 @@ h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.5px;margin-bottom:18px}
 .plat p{color:var(--muted);flex:1}
 .badge{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:#eef2fe;color:var(--blue)}
 .badge.ok{background:#e3f6ea;color:var(--green-d)}
+.testers{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow);margin-top:26px}
+.testers img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 3px 0 var(--line)}
+.testers h3{font-size:28px;margin-top:12px}
+.testers p{color:var(--muted)}
+.testers .row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.testers .small{font-size:15px;margin:14px 0 0}
+@media (max-width:760px){.testers{grid-template-columns:1fr}.testers img{max-width:320px;margin:0 auto}}
 .note{text-align:center;color:var(--muted);margin:30px 0 0}
 
 /* forms */
